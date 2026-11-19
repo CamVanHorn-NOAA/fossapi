@@ -17,8 +17,7 @@ Description: Collection of functions that connect user R consoles to the NOAA
     available seafood and fishery data. Only trade data, in the form of exports,
     imports, and re-exports, and landings data, commercial or recreational, are
     available for download from FOSS,
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
