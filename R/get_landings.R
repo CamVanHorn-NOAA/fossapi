@@ -1,3 +1,14 @@
+#' Title
+#'
+#' @param year_start The first or only year of a time range expressed as a numeric vector with one element.
+#' @param year_end The last or only year of a time range expressed as a numeric vector with one element.
+#' @param collection The type of landings data to pull expressed as character vector. Accepts "Commercial" or "Recreational". Defaults to "Commercial".
+#'
+#' @returns A data frame of landings data.
+#' @export
+#'
+#' @examples
+#' data <- get_landings(year_start = 2016, year_end = 2020, collection = 'Recreational")
 get_landings <- function(year_start = NULL, year_end = NULL,
                          collection = 'Commercial') {
   # earliest year in FOSS is 1950 for landings
