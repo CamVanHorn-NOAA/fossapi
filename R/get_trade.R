@@ -1,3 +1,16 @@
+#' Title
+#'
+#' @param year_start The first or only year of a time range expressed as a numeric vector with one element.
+#' @param year_end The last or only year of a time range expressed as a numeric vector with one element.
+#' @param exports Logical. If TRUE, specifies Exports in the pull. Requires both imports and re_exports to be FALSE or NULL. Defaults to FALSE.
+#' @param imports Logical. If TRUE, specifies Imports in the pull. Requires both exports and re_exports to be FALSE or NULL. Defaults to FALSE.
+#' @param re_exports Logical. If TRUE, specifies Re-Exports in the pull. Requires both exports and imports to be FALSE or NULL. Defaults to NULL.
+#'
+#' @returns A data frame of foreign trade data.
+#' @export
+#'
+#' @examples
+#' data <- get_trade(year_start = 2016, year_end = 2020, imports = T)
 get_trade <- function(year_start = NULL, year_end = NULL,
                       exports = F, imports = F, re_exports = NULL) {
   # earliest year in FOSS for trade data is 1972
