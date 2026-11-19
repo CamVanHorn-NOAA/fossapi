@@ -1,9 +1,22 @@
 Package: fossapi
-Title: What the Package Does (One Line, Title Case)
+Title: Connect R to NOAA Fisheries One-Stop Shop via API
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+    c(
+    person(
+      "Cameron", "Van Horn",
+      email = "cameron.vanhorn@noaa.gov",
+      role = c("aut", "cre")
+    )
+  )
+Author: Cameron Van Horn [aut, cre]
+Maintainer: Cameron Van Horn <cameron.vanhorn@noaa.gov>
+Depends: R (>= 4.6.2), tidyverse (2.0), jsonlite (2.0), httr (1.4.8)
+Description: Collection of functions that connect user R consoles to the NOAA 
+    Fisheries One-Stop Shop (FOSS) webpage via API for the download of publicly 
+    available seafood and fishery data. Only trade data, in the form of exports,
+    imports, and re-exports, and landings data, commercial or recreational, are
+    available for download from FOSS,
 License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
     license
 Config/roxygen2/version: 8.1.1
