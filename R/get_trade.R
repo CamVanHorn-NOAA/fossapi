@@ -10,7 +10,7 @@
 #' @export
 #'
 #' @examples
-#' data <- get_trade(year_start = 2016, year_end = 2020, imports = T)
+#' data <- get_trade(year_start = 2016, year_end = 2020, imports = TRUE)
 get_trade <- function(year_start = NULL, year_end = NULL,
                       exports = F, imports = F, re_exports = NULL) {
   # earliest year in FOSS for trade data is 1972
