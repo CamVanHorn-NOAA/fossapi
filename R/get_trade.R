@@ -1,4 +1,4 @@
-#' Title
+#' Download FOSS Foreign Trade Data
 #'
 #' @param year_start The first or only year of a time range expressed as a numeric vector with one element.
 #' @param year_end The last or only year of a time range expressed as a numeric vector with one element.
