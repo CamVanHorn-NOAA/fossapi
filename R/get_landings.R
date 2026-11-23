@@ -8,7 +8,7 @@
 #' @export
 #'
 #' @examples
-#' data <- get_landings(year_start = 2016, year_end = 2020, collection = 'Recreational")
+#' data <- get_landings(year_start = 2016, year_end = 2020, collection = 'Recreational')
 get_landings <- function(year_start = NULL, year_end = NULL,
                          collection = 'Commercial') {
   # earliest year in FOSS is 1950 for landings
