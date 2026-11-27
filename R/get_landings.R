@@ -23,7 +23,7 @@ get_landings <- function(year_start = NULL, year_end = NULL,
 
   # function for api connection
   landings_api <- function(year, collection) {
-    collection <- str_to_title(collection)
+    collection <- stringr::str_to_title(collection)
     # split up the url call into different objects
     url <- 'https://apps-st.fisheries.noaa.gov/ods/foss/landings/'
     # in the filter call, must start with ?q={} to establish query language
