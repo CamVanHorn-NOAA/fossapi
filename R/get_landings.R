@@ -42,7 +42,7 @@ get_landings <- function(year_start = NULL, year_end = NULL,
     df <- df %>% data.frame()
 
     if (any(df$hasMore)) {
-      partial_yr_pull <- df[which(df$hasMore == T), c(items.year)] %>%
+      partial_yr_pull <- df[which(df$hasMore == T), 6] %>%
         distinct() %>%
         pull()
 

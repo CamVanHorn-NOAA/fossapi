@@ -67,7 +67,7 @@ get_trade <- function(year_start = NULL, year_end = NULL,
     }
 
     if (any(df$hasMore)) {
-      partial_yr_pull <- df[which(df$hasMore == T), c(items.year)] %>%
+      partial_yr_pull <- df[which(df$hasMore == T), 1] %>%
         distinct() %>%
         pull()
 
