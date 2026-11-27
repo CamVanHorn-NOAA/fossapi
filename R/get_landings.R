@@ -32,12 +32,12 @@ get_landings <- function(year_start = NULL, year_end = NULL,
                      ',"collection":"', collection, '"}')
 
     # get data from FOSS
-    res <- GET(paste0(url, filter),
+    res <- httr::GET(paste0(url, filter),
                # high limit so we don't lose data to a cutoff
                query = list(limit = 100000))
 
-    df <- content(res, as = "text", encoding = "UTF-8")
-    df <- fromJSON(df, flatten = TRUE)
+    df <- httr::content(res, as = "text", encoding = "UTF-8")
+    df <- jsonlite::fromJSON(df, flatten = TRUE)
     df$links <- NULL
     df <- df %>% data.frame()
 
