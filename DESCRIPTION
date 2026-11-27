@@ -11,13 +11,20 @@ Authors@R:
   )
 Author: Cameron Van Horn [aut, cre]
 Maintainer: Cameron Van Horn <cameron.vanhorn@noaa.gov>
-Depends: R (>= 4.6.2), tidyverse (2.0), jsonlite (2.0), httr (1.4.8)
+Imports: 
+    dplyr,
+    stringr,
+    jsonlite,
+    httr
 Description: Collection of functions that connect user R consoles to the NOAA 
     Fisheries One-Stop Shop (FOSS) webpage via API for the download of publicly 
     available seafood and fishery data. Only trade data, in the form of exports,
-    imports, and re-exports, and landings data, commercial or recreational, are
-    available for download from FOSS,
+    imports, and re-exports; landings data, commercial or recreational; and 
+    processed products data are available for download from FOSS.
 License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
