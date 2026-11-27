@@ -18,6 +18,7 @@ get_landings <- function(year_start = NULL, year_end = NULL,
   }
 
   if (!(str_to_title(collection) %in% c('Commercial', 'Recreational'))) {
+  if (!(stringr::str_to_title(collection) %in% c('Commercial', 'Recreational'))) {
     stop('collection parameter must be "Commercial" or "Recreational"')
   }
 
