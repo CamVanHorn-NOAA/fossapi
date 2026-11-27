@@ -76,43 +76,9 @@ get_trade <- function(year_start = NULL, year_end = NULL,
 
     # data stored in items field as a df
     output <- df %>%
-      select(!c(items.links, hasMore, limit, offset, count)) %>%
       # coerce names
-      rename(YEAR = items.year,
-             MONTH = items.month,
-             HTS_NUMBER = items.hts_number,
-             PRODUCT_NAME = items.name,
-             FUS_GROUP_CODE_1 = items.fus_group_code1,
-             FUS_GROUP_CODE_2 = items.fus_group_code2,
-             FUS_GROUP_1 = items.fus_group1,
-             FUS_GROUP_2 = items.fus_group2,
-             COUNTRY_CODE = items.cntry_code,
-             COUNTRY_NAME = items.cntry_name,
-             CONTINENT = items.continent,
-             FAO_COUNTRY_CODE = items.fao,
-             US_CUSTOMS_DISTRICT_CODE = items.custom_district_code,
-             US_CUSTOMS_DISTRICT = items.custom_district_name,
-             EDIBLE_CODE = items.edible_code,
-             SOURCE = items.source,
-             VOLUME_KG = items.kilos,
-             VALUE_USD = items.val,
-             ASSOCIATION = items.association,
-             RFMO = items.rfmo,
-             NMFS_REGION_CODE = items.nmfs_region_code) %>%
-      # clean data
-      # remove leading zeroes in HTS to match other data sources
-      mutate(# HTS_NUMBER = ifelse(str_sub(HTS_NUMBER, 1, 1) == '0',
-        #                     str_sub(HTS_NUMBER, 2, -1),
-        #                     HTS_NUMBER),
-        # create a state column from customs district info
-        STATE = substr(US_CUSTOMS_DISTRICT, nchar(US_CUSTOMS_DISTRICT) - 1,
-                       nchar(US_CUSTOMS_DISTRICT)),
-        # for Low value shipments and other non-cities, set state as NA
-        STATE = ifelse(STATE %in% c('NT', 'DS'), NA, STATE),
-        # remove state from customs district string
-        US_CUSTOMS_DISTRICT = ifelse(is.na(STATE), US_CUSTOMS_DISTRICT,
-                                     substr(US_CUSTOMS_DISTRICT, 0,
-                                            nchar(US_CUSTOMS_DISTRICT) - 4)))
+      rename_with(toupper) %>%
+      rename_with(~ str_remove(.x, 'ITEMS.'))
 
     return(output)
   }

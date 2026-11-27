@@ -54,24 +54,9 @@ get_landings <- function(year_start = NULL, year_end = NULL,
 
     # data stored in items field as a df
     output <- df %>%
-      select(!c(items.tot_count, items.links, hasMore, limit, offset, count)) %>%
-      rename(TSN = items.tsn,
-             YEAR = items.year,
-             NMFS_NAME = items.ts_afs_name,
-             SCIENTIFIC_NAME = items.ts_scientific_name,
-             NMFS_REGION = items.region_name,
-             STATE = items.state_name,
-             POUNDS = items.pounds,
-             DOLLARS = items.dollars,
-             SOURCE = items.source,
-             COLLECTION = items.collection) %>%
-      # fix error where POLLOCK, WALLEYE and SEA HARES have extra space in string
-      mutate(NMFS_NAME = ifelse(NMFS_NAME == 'POLLOCK, WALLEYE ',
-                                'POLLOCK, WALLEYE',
-                                NMFS_NAME),
-             NMFS_NAME = ifelse(NMFS_NAME == 'SEA HARES ',
-                                'SEA HARES',
-                                NMFS_NAME))
+      rename_with(toupper) %>%
+      rename_with(~ str_remove(.x, 'ITEMS.'))
+
     return(output)
   }
 
