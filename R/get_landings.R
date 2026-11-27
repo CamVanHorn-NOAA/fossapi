@@ -51,7 +51,7 @@ get_landings <- function(year_start = NULL, year_end = NULL,
         distinct() %>%
         pull()
 
-      cat('Warning: Data from', partial_yr_pull, 'incomplete due download limit reached. Visit https://www.fisheries.noaa.gov/foss/f?p=215:200:::::: to download complete data.\n')
+      cat('Warning: Data from', partial_yr_pull, 'incomplete due to download limit reached. Visit https://www.fisheries.noaa.gov/foss/f?p=215:200:::::: to download complete data.\n')
     }
 
     # our data is embedded in content of object, translate from JSON (default)
