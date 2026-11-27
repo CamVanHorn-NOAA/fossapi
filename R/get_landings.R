@@ -14,10 +14,14 @@ get_landings <- function(year_start = NULL, year_end = NULL,
                          collection = 'Commercial') {
   # earliest year in FOSS is 1950 for landings
   if (any(unique(c(year_start, year_end)) < 1950)) {
-    stop('year parameter(s) contain no data, please enter a more recent time frame')
+    stop('year parameter(s) contain no data; constrict time frames between 1950 and 2025')
   }
 
-  if (!(str_to_title(collection) %in% c('Commercial', 'Recreational'))) {
+  # most recent year in FOSS is 2025 for landings
+  if (any(unique(c(year_start, year_end)) > 2025)) {
+    stop('year parameter(s) contain no data; constrict time frames between 1950 and 2025')
+  }
+
   if (!(stringr::str_to_title(collection) %in% c('Commercial', 'Recreational'))) {
     stop('collection parameter must be "Commercial" or "Recreational"')
   }

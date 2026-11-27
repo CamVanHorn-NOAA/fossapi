@@ -19,6 +19,11 @@ get_trade <- function(year_start = NULL, year_end = NULL,
     stop('year parameter(s) contain no data, please enter a more recent time frame')
   }
 
+  # most recent year in FOSS is 2025 for landings
+  if (any(unique(c(year_start, year_end)) > 2025)) {
+    stop('year parameter(s) contain no data; constrict time frames between 1950 and 2025')
+  }
+
   # apply export or import argument
   if (exports == T & imports == F & is.null(re_exports)) {
     type <- 'EXP'
