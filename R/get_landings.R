@@ -5,6 +5,7 @@
 #' @param collection The type of landings data to pull expressed as character vector. Accepts "Commercial" or "Recreational". Defaults to "Commercial".
 #'
 #' @returns A data frame of landings data.
+#' @import dplyr, httr, jsonlite, stringr
 #' @export
 #'
 #' @examples

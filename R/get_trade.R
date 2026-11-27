@@ -7,6 +7,7 @@
 #' @param re_exports Logical. If TRUE, specifies Re-Exports in the pull. Requires both exports and imports to be FALSE or NULL. Defaults to NULL.
 #'
 #' @returns A data frame of foreign trade data.
+#' @import dplyr, httr, jsonlite, stringr
 #' @export
 #'
 #' @examples
