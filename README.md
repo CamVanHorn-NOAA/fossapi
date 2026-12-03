@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# fossapi
+# fossapi: A Package for NOAA Fisheries R Users
 
 <!-- badges: start -->
 
