@@ -23,7 +23,7 @@ You can install the development version of fossapi from
 [GitHub](https://github.com/CamVanHorn-NOAA/fossapi) with:
 
 ``` r
-# install.packages("fossapi")
+# remotes::install_github("CamVanHorn-NOAA/fossapi")
 ```
 
 ## Examples
