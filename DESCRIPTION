@@ -16,11 +16,12 @@ Imports:
     stringr,
     jsonlite,
     httr
-Description: Collection of functions that connect user R consoles to the NOAA 
+Description: Collection of functions that connect R to the NOAA 
     Fisheries One-Stop Shop (FOSS) webpage via API for the download of publicly 
-    available seafood and fishery data. Only trade data, in the form of exports,
-    imports, and re-exports; landings data, commercial or recreational; and 
-    processed products data are available for download from FOSS.
+    available United States seafood and fishery data. Foreign trade data, in the 
+    form of exports, imports, and re-exports; landings data, commercial or 
+    recreational; and processed products data are available for download from 
+    FOSS.
 License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
