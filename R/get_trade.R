@@ -59,6 +59,9 @@ get_trade <- function(year_start = NULL, year_end = NULL,
       res <- GET(paste0(url, filter),
                  # high limit so we don't lose data to a cutoff
                  query = list(limit = 100000))
+      if (res$status_code == 503) {
+        stop('FOSS is temporarily unavailable via API. Try accessing in browser at https://www.fisheries.noaa.gov/foss/f?p=215:2:6169448813278:::::.', call. = F)
+      }
 
       pull <- content(res, as = "text", encoding = "UTF-8")
       pull <- fromJSON(pull, flatten = TRUE)

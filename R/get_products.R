@@ -30,6 +30,9 @@ get_products <- function(year_start = NULL, year_end = NULL) {
     # get data from FOSS
     res <- GET(url, query = list(q = toJSON(filter, auto_unbox = T),
                                  limit = 100000))
+    if (res$status_code == 503) {
+      stop('FOSS is temporarily unavailable via API. Try accessing in browser at https://www.fisheries.noaa.gov/foss/f?p=215:3:6169448813278:::::.', call. = F)
+    }
 
     df <- content(res, as = "text", encoding = "UTF-8")
     df <- fromJSON(df, flatten = TRUE)

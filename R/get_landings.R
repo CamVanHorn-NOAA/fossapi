@@ -40,6 +40,10 @@ get_landings <- function(year_start = NULL, year_end = NULL,
     res <- httr::GET(paste0(url, filter),
                # high limit so we don't lose data to a cutoff
                query = list(limit = 100000))
+    # for when FOSS is unavailable
+    if (res$status_code == 503) {
+      stop('FOSS is temporarily unavailable via API. Try accessing in browser at https://www.fisheries.noaa.gov/foss/f?p=215:200::::::.', call. = F)
+    }
 
     df <- httr::content(res, as = "text", encoding = "UTF-8")
     df <- jsonlite::fromJSON(df, flatten = TRUE)
