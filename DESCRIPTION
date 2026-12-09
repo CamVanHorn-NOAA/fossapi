@@ -20,8 +20,7 @@ Description: Collection of functions that connect R to the NOAA
     Fisheries One-Stop Shop (FOSS) webpage via API for the download of publicly 
     available United States seafood and fishery data. Foreign trade data, in the 
     form of exports, imports, and re-exports; landings data, commercial or 
-    recreational; and processed products data are available for download from 
-    FOSS.
+    recreational; and processed products data are available for download with fossapi.
 License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
