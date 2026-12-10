@@ -34,13 +34,13 @@ You can install the development version of fossapi from [GitHub](https://github.
 ```{r example, eval = F}
 library(fossapi)
 # download foreign trade data
-exports <- get_trade(year_start = 2008, year_end = 2012, exports = T)
-imports <- get_trade(year_start = 2000, year_end = 2002, imports = T)
+    # exports <- get_trade(year_start = 2008, year_end = 2012, exports = T)
+    # imports <- get_trade(year_start = 2000, year_end = 2002, imports = T)
 
 # download commercial landings data
-com_landings <- get_landings(year_start = 1980, year_end = 1985,
-                             collection = 'Commercial')
+    # com_landings <- get_landings(year_start = 1980, year_end = 1985,
+    #                              collection = 'Commercial')
 
 # download processed products data
-products <- get_products(year_start = 2010, year_end = 2015)
+    # products <- get_products(year_start = 2010, year_end = 2015)
 ```

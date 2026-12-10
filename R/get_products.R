@@ -8,7 +8,7 @@
 #' @export
 #'
 #' @examples
-#' data <- get_products(year_start = 2012, year_end = 2015)
+#' # data <- get_products(year_start = 2012, year_end = 2015)
 get_products <- function(year_start = NULL, year_end = NULL) {
   # earliest year in FOSS is 1969 for processed products
   if (any(unique(c(year_start, year_end)) < 1969)) {
