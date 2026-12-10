@@ -30,5 +30,5 @@ A data frame of foreign trade data.
 Download FOSS Foreign Trade Data
 }
 \examples{
-data <- get_trade(year_start = 2016, year_end = 2020, imports = TRUE)
+# data <- get_trade(year_start = 2016, year_end = 2020, imports = TRUE)
 }

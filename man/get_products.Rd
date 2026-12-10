@@ -18,5 +18,5 @@ A data frame of processed products data.
 Title
 }
 \examples{
-data <- get_products(year_start = 2012, year_end = 2015)
+# data <- get_products(year_start = 2012, year_end = 2015)
 }

@@ -20,5 +20,5 @@ A data frame of landings data.
 Download FOSS Landings Data
 }
 \examples{
-data <- get_landings(year_start = 2016, year_end = 2020, collection = 'Recreational')
+# data <- get_landings(year_start = 2016, year_end = 2020, collection = 'Recreational')
 }
